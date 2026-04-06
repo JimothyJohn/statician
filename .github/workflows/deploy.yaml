@@ -1,0 +1,70 @@
+name: Deploy Static Site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "cloudformation/**"
+      - ".github/workflows/deploy.yaml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions: {}
+
+env:
+  AWS_REGION: us-east-1
+  STACK_NAME: statician
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@ff717079ee2060e4bcee96c4779b553acc87447c # v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: statician-deploy
+
+      - name: Deploy CloudFormation stack
+        uses: aws-actions/aws-cloudformation-github-deploy@19e0dfb41149d65de5d11afc6619d2ad979cb1c7 # v1
+        with:
+          name: ${{ env.STACK_NAME }}
+          template: cloudformation/static-site.yaml
+          parameter-overrides: >-
+            DomainName=${{ vars.DOMAIN_NAME }},
+            Subdomain=${{ vars.SUBDOMAIN }},
+            HostedZoneId=${{ vars.HOSTED_ZONE_ID }}
+          no-fail-on-empty-changeset: "1"
+
+      - name: Get stack outputs
+        id: outputs
+        run: |
+          OUTPUTS=$(aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
+            --query "Stacks[0].Outputs" --output json)
+          echo "bucket_name=$(echo "$OUTPUTS" | jq -r '.[] | select(.OutputKey=="BucketName") | .OutputValue')" >> "$GITHUB_OUTPUT"
+          echo "distribution_id=$(echo "$OUTPUTS" | jq -r '.[] | select(.OutputKey=="DistributionId") | .OutputValue')" >> "$GITHUB_OUTPUT"
+
+      - name: Sync site to S3
+        run: |
+          aws s3 sync site/ "s3://${{ steps.outputs.outputs.bucket_name }}" \
+            --delete \
+            --cache-control "max-age=3600" \
+            --exclude ".DS_Store"
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ steps.outputs.outputs.distribution_id }}" \
+            --paths "/*"

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>statician — AWS Static Site Template</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #1a1a1a;
+            background: #fafafa;
+            line-height: 1.6;
+        }
+        header {
+            background: #0f1419;
+            color: #fff;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        header p {
+            font-size: 1.2rem;
+            color: #9ca3af;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        section { margin-bottom: 3rem; }
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        p { margin-bottom: 1rem; }
+        .arch {
+            background: #0f1419;
+            color: #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem 2rem;
+            font-family: "SF Mono", "Fira Code", monospace;
+            font-size: 0.95rem;
+            text-align: center;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+        }
+        .arch span { color: #60a5fa; }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .feature {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .feature h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .feature p {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 0;
+        }
+        pre {
+            background: #0f1419;
+            color: #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            margin: 1rem 0;
+        }
+        code {
+            font-family: "SF Mono", "Fira Code", monospace;
+        }
+        .inline-code {
+            background: #f3f4f6;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        .security-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        .security-item {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .check { color: #16a34a; font-weight: bold; }
+        .cta {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        .cta a {
+            display: inline-block;
+            background: #0f1419;
+            color: #fff;
+            padding: 0.75rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .cta a:hover { background: #1f2937; }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #9ca3af;
+            font-size: 0.85rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .security-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>statician</h1>
+        <p>A production-ready template for deploying static websites on AWS. Clone, configure, deploy.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>What is this?</h2>
+            <p>
+                <strong>statician</strong> is an opinionated, security-hardened template for hosting static
+                websites on AWS. It gives you everything you need to go from an HTML file to a live site on
+                your own domain with HTTPS, a CDN, and CI/CD &mdash; using only AWS-native tooling.
+            </p>
+            <p>
+                No Terraform. No third-party dependencies. Just CloudFormation, the AWS CLI, and GitHub Actions.
+            </p>
+            <div class="arch">
+                <span>Route53</span> (DNS) &rarr; <span>CloudFront</span> (CDN + HTTPS) &rarr; <span>S3</span> (static files)
+            </div>
+        </section>
+
+        <section>
+            <h2>What you get</h2>
+            <div class="features">
+                <div class="feature">
+                    <h3>S3 Static Hosting</h3>
+                    <p>Private bucket served exclusively through CloudFront. Encrypted, versioned, no public access.</p>
+                </div>
+                <div class="feature">
+                    <h3>CloudFront CDN</h3>
+                    <p>Global edge caching with HTTP/2+3, Gzip/Brotli compression, and automatic HTTP-to-HTTPS redirect.</p>
+                </div>
+                <div class="feature">
+                    <h3>Custom Domain + SSL</h3>
+                    <p>ACM certificate with automated DNS validation. Supports root domains and subdomains.</p>
+                </div>
+                <div class="feature">
+                    <h3>GitHub Actions CI/CD</h3>
+                    <p>Push to main, site deploys. OIDC auth to AWS &mdash; no stored access keys.</p>
+                </div>
+                <div class="feature">
+                    <h3>Security Headers</h3>
+                    <p>HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy &mdash; all configured out of the box.</p>
+                </div>
+                <div class="feature">
+                    <h3>Access Logging</h3>
+                    <p>CloudFront logs written to a dedicated encrypted S3 bucket with 90-day auto-expiry.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Quick start</h2>
+<pre><code><em># Clone and configure</em>
+git clone https://github.com/JimothyJohn/statician.git
+cd statician
+cp cloudformation/params.json.example cloudformation/params.json
+<em># Edit params.json with your domain and Route53 hosted zone ID</em>
+
+<em># Deploy infrastructure</em>
+make deploy
+
+<em># Push your site</em>
+make sync</code></pre>
+            <p>
+                For CI/CD setup, see the
+                <code class="inline-code">.github/workflows/README.md</code>
+                in the repo for step-by-step instructions on configuring OIDC, IAM roles, and GitHub secrets.
+            </p>
+        </section>
+
+        <section>
+            <h2>Security posture</h2>
+            <p>Built to be safe by default. Every control is on from the start, not bolted on later.</p>
+            <div class="security-grid">
+                <div class="security-item"><span class="check">&#10003;</span> No long-lived AWS keys (OIDC)</div>
+                <div class="security-item"><span class="check">&#10003;</span> Least-privilege IAM policy</div>
+                <div class="security-item"><span class="check">&#10003;</span> S3 encryption at rest (AES-256)</div>
+                <div class="security-item"><span class="check">&#10003;</span> All S3 public access blocked</div>
+                <div class="security-item"><span class="check">&#10003;</span> TLS 1.2+ enforced</div>
+                <div class="security-item"><span class="check">&#10003;</span> HSTS with preload</div>
+                <div class="security-item"><span class="check">&#10003;</span> Content Security Policy</div>
+                <div class="security-item"><span class="check">&#10003;</span> Deny non-HTTPS S3 requests</div>
+                <div class="security-item"><span class="check">&#10003;</span> Actions pinned to commit SHAs</div>
+                <div class="security-item"><span class="check">&#10003;</span> Branch-locked deployments</div>
+                <div class="security-item"><span class="check">&#10003;</span> Environment approval gates</div>
+                <div class="security-item"><span class="check">&#10003;</span> Deploy concurrency control</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Project structure</h2>
+<pre><code>statician/
+&#9500;&#9472;&#9472; cloudformation/
+&#9474;   &#9500;&#9472;&#9472; static-site.yaml      # All infrastructure in one template
+&#9474;   &#9492;&#9472;&#9472; params.json.example   # Copy and fill in your values
+&#9500;&#9472;&#9472; site/                     # Your static site files go here
+&#9474;   &#9500;&#9472;&#9472; index.html
+&#9474;   &#9500;&#9472;&#9472; error.html
+&#9474;   &#9492;&#9472;&#9472; styles.css
+&#9500;&#9472;&#9472; .github/workflows/
+&#9474;   &#9500;&#9472;&#9472; deploy.yaml           # CI/CD pipeline
+&#9474;   &#9492;&#9472;&#9472; README.md             # Setup instructions
+&#9500;&#9472;&#9472; scripts/deploy.sh         # Manual deploy script
+&#9492;&#9472;&#9472; Makefile                  # make deploy / make sync / make destroy</code></pre>
+        </section>
+
+        <div class="cta">
+            <a href="https://github.com/JimothyJohn/statician">View on GitHub</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>statician &mdash; a static site infrastructure template for AWS</p>
+    </footer>
+</body>
+</html>
