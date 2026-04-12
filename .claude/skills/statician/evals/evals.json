@@ -1,0 +1,24 @@
+{
+  "skill_name": "statician",
+  "notes": "Eval mode skips AWS deploy — the skill scaffolds the project and generates site files locally, then the subagent reports the output directory. No CloudFormation, no S3, no Route53 calls.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "bakery-coming-soon",
+      "prompt": "statician, I need a coming-soon page for my new bakery called Proof Bakehouse. Opening in June in Oakland. Should say we're opening soon, what we'll serve (sourdough, seasonal pastries, coffee), and have a place for people to find us on Instagram @proofbakehouse. Don't deploy — just generate the files locally so I can preview in my browser.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "freelance-portfolio",
+      "prompt": "statician, build me a one-page portfolio site for a freelance backend engineer. Name is Marcus Chen, based in Berlin, 8 years of experience with Go and Postgres. List three case studies (just placeholder titles with short descriptions), a skills section, and contact via email marcus@example.com. Clean and professional. Local preview only, don't touch AWS.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "conference-landing",
+      "prompt": "statician, generate a landing page for a one-day tech conference called SmallWeb Day happening October 18, 2026 at the Bell House in Brooklyn. Need: date and venue prominent at the top, a short description (it's about the personal / indie web), a list of 5 speakers with placeholder names and talk titles, a schedule section, and a mailing list signup that just says 'signups open soon — follow @smallwebday'. Don't deploy anywhere, just make it locally.",
+      "files": []
+    }
+  ]
+}

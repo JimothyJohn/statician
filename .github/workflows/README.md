@@ -201,7 +201,7 @@ These configure which domain and hosted zone to deploy to:
 
 **GitHub CLI:**
 ```bash
-gh variable set DOMAIN_NAME --body "advin.io"
+gh variable set DOMAIN_NAME --body "example.com"
 gh variable set SUBDOMAIN --body ""
 gh variable set HOSTED_ZONE_ID --body "ZXXXXXXXXXXXXX"
 ```
@@ -210,13 +210,13 @@ gh variable set HOSTED_ZONE_ID --body "ZXXXXXXXXXXXXX"
 
 | Variable | Description | Example |
 |----------|-------------|---------|
-| `DOMAIN_NAME` | Root domain | `advin.io` |
+| `DOMAIN_NAME` | Root domain | `example.com` |
 | `SUBDOMAIN` | Subdomain prefix (empty for root) | `www`, `app`, or empty |
 | `HOSTED_ZONE_ID` | Route53 hosted zone ID | `Z0123456789ABCDEFGHIJ` |
 
 To find your hosted zone ID:
 ```bash
-aws route53 list-hosted-zones --query "HostedZones[?Name=='advin.io.'].Id" --output text
+aws route53 list-hosted-zones --query "HostedZones[?Name=='example.com.'].Id" --output text
 ```
 
 ## 5. Create a GitHub Environment (recommended)

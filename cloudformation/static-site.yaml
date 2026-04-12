@@ -4,7 +4,7 @@ Description: Static website hosting with S3, CloudFront, ACM, and Route53
 Parameters:
   DomainName:
     Type: String
-    Description: Root domain name (e.g., advin.io)
+    Description: Root domain name (e.g., example.com)
     AllowedPattern: ^[a-zA-Z0-9][a-zA-Z0-9\-.]*\.[a-zA-Z]{2,}$
     ConstraintDescription: Must be a valid domain name
 
@@ -154,7 +154,7 @@ Resources:
     Type: AWS::CloudFront::ResponseHeadersPolicy
     Properties:
       ResponseHeadersPolicyConfig:
-        Name: !Sub "${SiteBucket}-security-headers"
+        Name: !Sub "${AWS::StackName}-security-headers"
         SecurityHeadersConfig:
           StrictTransportSecurity:
             AccessControlMaxAgeSec: 63072000
@@ -181,7 +181,7 @@ Resources:
     Type: AWS::CloudFront::OriginAccessControl
     Properties:
       OriginAccessControlConfig:
-        Name: !Sub "${SiteBucket}-oac"
+        Name: !Sub "${AWS::StackName}-oac"
         OriginAccessControlOriginType: s3
         SigningBehavior: always
         SigningProtocol: sigv4
