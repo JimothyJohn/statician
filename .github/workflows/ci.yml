@@ -1,0 +1,49 @@
+# Baseline CI gate for statician (static HTML + shell + CloudFormation —
+# no Python/Rust at root, so the gate runs shellcheck, cfn-lint, and
+# html5validator via uvx instead of the usual ruff/pytest or cargo sequence).
+# The `gate` job name is the required status check that branch protection on
+# `dev` and the automerge workflow rely on: if you rename the job or add jobs,
+# update the protection rule's contexts to match.
+# SHA-pinned actions only (house rule). Bump pins via Dependabot's
+# github-actions ecosystem, not by hand-editing to a tag.
+# .claude/skills/statician-workspace/ holds skill-eval artifacts, not shipped
+# code, and is excluded from every lint.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master, dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          enable-cache: true
+      - name: Shellcheck
+        run: |
+          find . -name "*.sh" -not -path "./.git/*" \
+            -not -path "./.claude/skills/statician-workspace/*" -print0 \
+            | xargs -0 uvx --from shellcheck-py shellcheck
+      - name: CloudFormation lint
+        run: |
+          find . -path "*cloudformation*" -name "*.yaml" -not -path "./.git/*" \
+            -not -path "./.claude/skills/statician-workspace/*" -print0 \
+            | xargs -0 uvx cfn-lint
+      - name: HTML validation
+        # vnu's CSS checker lags the web platform by years; property-existence
+        # errors on valid modern CSS (inset, text-underline-offset) are noise,
+        # so that error class is ignored wholesale.
+        run: >
+          uvx html5validator --root . --blacklist statician-workspace
+          --ignore-re 'CSS: .+: Property .+ doesn.t exist'
