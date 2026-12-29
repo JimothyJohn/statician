@@ -1,0 +1,25 @@
+# Baseline Dependabot config — statician has no uv/cargo ecosystem, so only
+# the SHA-pinned GitHub Actions in .github/workflows/*.yml get updates.
+# Weekly, grouped into one PR, targeting the `dev` integration branch; the
+# automerge workflow lands green PRs automatically and `dev` is promoted to
+# `master` by Nick's manual merge.
+# NOTE: Dependabot reads this file from the repo's DEFAULT branch only — it
+# does nothing while the file exists solely on dev.
+version: 2
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "dev"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "dependencies"
+      - "ci"
+    commit-message:
+      prefix: "ci(actions)"
+    groups:
+      actions:
+        patterns:
+          - "*"
